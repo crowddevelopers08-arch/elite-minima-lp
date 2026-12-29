@@ -57,3 +57,6 @@ export const CIRCUMCISION_LP_SOURCE = "circumcision-form"
 export const GYNECOMASTIA_LP_LEADS_FORM = "gynecomastias-lp-leads"
 export const GYNECOMASTIA_LP_SHEET_TAB = "gynecomastias-consult"
 export const GYNECOMASTIA_LP_SOURCE = "gynecomastis-model"
+
+/** The breast care page form (/breast). */
+export const BREAST_LEADS_FORM = "Elite Minima Breast Leads"

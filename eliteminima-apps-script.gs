@@ -20,15 +20,16 @@
    (`suggestions` / a "feedback" source) and otherwise falls back to Leads, so a
    hand-rolled or legacy POST is never silently dropped.
 
-   There are six lead forms, each with its own tab, chosen by `sheetTab`:
+   There are seven lead forms, each with its own tab, chosen by `sheetTab`:
      "Elite Minima Piles Leads"         — the piles landing page at /piles
      "Elite Minima General Leads"       — the general page at /
      "Elite Minima Gynecomastia Leads"  — the page at /gynecomastia
      "Elite Minima Circumcision Leads"  — the page at /circumcision
      "circumcision-lp-leads"            — the newer page at /circumcisions
      "gynecomastias-consult"            — the newer page at /gynecomastias
+     "Elite Minima Breast Leads"        — the page at /breast
    The names come from lib/forms.ts; an unrecognised one falls back to the piles
-   tab. All six tabs share one column layout.
+   tab. All seven tabs share one column layout.
 
    ⚠️ /circumcisions and /gynecomastias are the two forms whose sheet tab is
    NOT the same string as their TeleCRM FormName — lib/sheets.ts sends
@@ -194,6 +195,7 @@ var CIRC_LP_LEADS_TAB = 'circumcision-lp-leads';
 // CIRC_LP_LEADS_TAB: separate from GYN_LEADS_TAB above so the two
 // gynecomastia pages' leads never mix.
 var GYN_LP_LEADS_TAB  = 'gynecomastias-consult';
+var BREAST_LEADS_TAB  = 'Elite Minima Breast Leads'; // /breast
 var FEEDBACK_TAB      = 'Elite Minima Feedback';
 
 // One tab per lead form. The names must match lib/forms.ts, which is what the
@@ -207,7 +209,7 @@ var FEEDBACK_TAB      = 'Elite Minima Feedback';
 // here is the only edit a new form needs. Re-deploy afterwards: saving the code
 // alone does not update the live /exec URL, and until it does the new form's
 // rows keep landing in the piles tab.
-var LEAD_TABS = [LEADS_TAB, GENERAL_LEADS_TAB, GYN_LEADS_TAB, CIRC_LEADS_TAB, CIRC_LP_LEADS_TAB, GYN_LP_LEADS_TAB];
+var LEAD_TABS = [LEADS_TAB, GENERAL_LEADS_TAB, GYN_LEADS_TAB, CIRC_LEADS_TAB, CIRC_LP_LEADS_TAB, GYN_LP_LEADS_TAB, BREAST_LEADS_TAB];
 
 var LEADS_HEADERS = ['Timestamp', 'Name', 'Phone', 'Email', 'Concern',
                      'Preferred Date', 'Preferred Time', 'Address', 'Duration',
@@ -539,6 +541,30 @@ function testGynecomastiaLpLead() {
   });
 }
 
+function testBreastLead() {
+  // The /breast form: name, phone, email and the disease picked from the
+  // dropdown. It asks for no callback slot and no address, so those columns
+  // stay blank for this tab.
+  _mockPost({
+    formType: 'lead',
+    sheetTab: BREAST_LEADS_TAB,
+    formName: BREAST_LEADS_TAB,
+    name: 'Breast Page Test',
+    phone: '9567890123',
+    email: 'breast@example.com',
+    area: 'Breast Lump',
+    callDate: '',
+    callTime: '',
+    address: '',
+    duration: '',
+    branch: 'Elite Minima Clinic — Breast Care',
+    source: 'google',
+    medium: 'cpc',
+    campaign: 'breast-search',
+    pageUrl: 'https://eliteminima.in/breast'
+  });
+}
+
 function testFeedback() {
   _mockPost({
     formType: 'feedback',
@@ -571,6 +597,7 @@ function testAll() {
   testCircumcisionLead();
   testCircumcisionLpLead();
   testGynecomastiaLpLead();
+  testBreastLead();
   testFeedback();
   testFeedbackWithoutFormType();
   listSheets();
