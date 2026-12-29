@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { CalendarDays, HeartHandshake, Ribbon, ShieldCheck } from "lucide-react"
+import { CalendarDays, HeartHandshake, MapPin, Ribbon, ShieldCheck } from "lucide-react"
 import BreastPhones from "./BreastPhones"
 import { BOOK_CTA, HERO, HERO_TRUST, USPS } from "./content"
 
@@ -18,13 +18,19 @@ export default function BreastHero() {
         <div aria-hidden className="b-hero-blob" />
         <div className="b-wrap b-hero-inner">
           <div className="b-hero-copy">
-            <p className="b-pill">
+            <p className="b-role">
               <strong>{role}</strong>
               <span className="sr-only">, </span>
-              {city}
+              <span className="b-role-city">
+                <MapPin size={17} aria-hidden />
+                {city}
+              </span>
             </p>
             <h1 id="breast-title" className="b-h1">
-              {HERO.title} <span className="b-name">{HERO.titleName}</span> <em>{HERO.titleEm}</em>
+              <span className="b-h1-lead">{HERO.title}</span>{" "}
+              <span className="b-name">
+                {HERO.titleName} <em>{HERO.titleEm}</em>
+              </span>
             </h1>
             <p className="b-hero-lead">{HERO.lead}</p>
             <a href="#book" className="b-btn">

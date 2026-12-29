@@ -22,7 +22,7 @@
 .b-cta-row{display:flex;justify-content:center;margin-top:48px}
 
 /* buttons */
-.breast .b-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:13px 28px;border:0;border-radius:999px;background:var(--b-primary);color:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 12px 28px rgba(81,62,152,.3);transition:background .2s}
+.breast .b-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:13px 28px;text-align:center;border:0;border-radius:999px;background:var(--b-primary);color:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 12px 28px rgba(81,62,152,.3);transition:background .2s}
 .breast .b-btn:hover{background:var(--b-deep)}
 .breast .b-btn:disabled{opacity:.7;cursor:default}
 .breast .b-btn-white{background:#fff;color:var(--b-deep);box-shadow:none}
@@ -62,10 +62,17 @@
 .b-hero-blob{position:absolute;width:420px;height:420px;border-radius:50%;background:#CFE8D8;top:-170px;left:-150px;opacity:.7}
 .b-hero-inner{position:relative;width:100%;padding-top:72px;padding-bottom:170px}
 .b-hero-copy{max-width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.b-pill{margin:0;display:inline-flex;align-items:center;gap:14px;background:#fff;color:var(--b-deep);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 20px 5px 5px;border-radius:999px;box-shadow:0 8px 24px rgba(58,43,114,.12)}
-.b-pill strong{background:var(--b-green);color:#fff;font-weight:800;padding:8px 18px;border-radius:999px}
-.b-h1{margin:0;font-family:var(--b-serif);font-weight:400;font-size:clamp(40px,4.6vw,60px);line-height:1.1;letter-spacing:-.02em}
-.b-name{white-space:nowrap}
+.b-role{margin:0;display:flex;align-items:center;gap:16px;font-size:15px;font-weight:600;white-space:nowrap;color:var(--b-deep)}
+/* highlighted by colour and weight only: a filled shape here reads as a button */
+.b-role strong{font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.01em;color:var(--b-green)}
+.b-role-city{display:inline-flex;align-items:center;gap:6px}
+.b-role-city svg{color:var(--b-primary)}
+/* the name leads; "Consult" and "Now" are a lighter pair around it. Sizes keep
+   the name and "Now" on one line, about 11.4em wide, at every screen width */
+.b-h1{margin:0;font-family:var(--b-serif);font-weight:600;font-size:48px;line-height:1.15;letter-spacing:-.025em}
+.b-h1-lead{display:block;font-size:.66em;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--b-primary);margin-bottom:2px}
+.b-name{display:block;white-space:nowrap}
+.b-name em{font-weight:400}
 .b-hero-lead{margin:0;font-size:19px;color:var(--b-body);max-width:480px}
 .b-trust{list-style:none;margin:10px 0 0;padding:0;display:flex}
 .b-trust li{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;line-height:1.35;color:var(--b-body)}
@@ -127,7 +134,7 @@
 
 /* Pinned row on desktop. Same query as PIN_QUERY in BreastTreatments.tsx,
    which sets the section's height and moves the row. */
-@media (min-width:901px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+@media (min-width:901px) and (min-height:600px) and (min-aspect-ratio:1/1) and (prefers-reduced-motion:no-preference){
   .b-approach{padding:0}
   .b-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
   .b-pin .b-center{margin-bottom:clamp(20px,4vh,44px)}
@@ -139,7 +146,7 @@
   .b-row-nav{display:none}
 }
 /* short laptop screens: one-line heading and tighter cards, so it all fits */
-@media (min-width:901px) and (min-height:600px) and (max-height:760px) and (prefers-reduced-motion:no-preference){
+@media (min-width:901px) and (min-height:600px) and (min-aspect-ratio:1/1) and (max-height:760px) and (prefers-reduced-motion:no-preference){
   .b-pin .b-center{max-width:none}
   .b-pin .b-eyebrow{margin-bottom:6px}
   .b-pin .b-lead{margin-top:8px}
@@ -263,11 +270,12 @@
   .b-top-in{justify-content:center;padding:8px 16px}
   .b-top-loc{display:none}
   .b-hero-media{height:380px}
-  .b-h1{font-size:min(40px,9.4vw)}
-  .b-pill{font-size:min(14px,3.5vw);letter-spacing:.08em;white-space:nowrap}
+  .b-h1{font-size:min(48px,7.5vw)}
+  .b-h1-lead{font-size:.8em}
   .b-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:4px}
   .b-trust li,.b-trust li+li{flex-direction:column;text-align:center;gap:8px;padding:12px 6px;background:rgba(255,255,255,.6);border-radius:18px;font-size:12.5px}
   .b-usps dl{grid-template-columns:1fr 1fr;padding:24px}
+  .b-usps dl>div:nth-child(3){grid-column:1/-1}
   .b-cards4{grid-template-columns:1fr}
   .b-points{grid-template-columns:1fr;gap:12px}
   .b-points li{padding:16px 18px}
@@ -283,5 +291,87 @@
   .b-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--b-line);box-shadow:0 -10px 30px rgba(58,43,114,.1)}
   .b-mbar a{flex:1;min-height:48px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;background:var(--b-soft);color:var(--b-deep)}
   .breast .b-mbar a:last-child{background:var(--b-primary);color:#fff}
+}
+/* Laptops and desktops: top bar, header and hero banner together fill exactly
+   one screen, and the stats card starts at the fold. --b-chrome is the height
+   of the two bars, less the 56px of the hero that the stats card covers. */
+@media (min-width:901px){
+  .breast{--b-chrome:70px}
+  .b-hero{min-height:clamp(380px,calc(100svh - var(--b-chrome)),1240px)}
+  .b-hero-inner{padding-top:clamp(12px,4svh,64px);padding-bottom:calc(56px + clamp(14px,4svh,64px))}
+  .b-hero-copy{gap:clamp(12px,3svh,32px)}
+  .b-h1{font-size:clamp(34px,min(4.3vw,7.4svh),48px)}
+  .b-hero-lead{font-size:clamp(16px,2.3svh,19px);line-height:1.5}
+  .b-trust{margin-top:0}
+  .b-hero-img{object-position:22% 0}
+}
+@media (min-width:901px) and (max-height:720px){
+  .breast{--b-chrome:38px}
+  .b-top-in{padding-top:5px;padding-bottom:5px}
+  .b-hd-in{padding-top:8px;padding-bottom:8px}
+  .b-logo img{height:42px}
+  .breast .b-hd .b-btn,.breast .b-hero .b-btn{min-height:46px;padding-top:9px;padding-bottom:9px}
+  .b-usps dl{padding-top:16px;padding-bottom:16px;border-radius:24px}
+  .b-usps dd{font-size:21px}
+  .b-usps dd.b-call{font-size:19px}
+  .b-trust li>span:first-child{width:34px;height:34px}
+  .b-hero-media::after{top:28px}
+}
+@media (min-width:901px) and (max-width:1200px){
+  .b-hero-img{object-position:36% 0}
+  .b-trust{flex-direction:row;gap:14px}
+  .b-trust li{font-size:13px;gap:8px}
+  .b-usps dl,.b-usps dl>div:last-child{grid-column:auto}
+  .b-usps dl{grid-template-columns:1fr 1fr 1fr 2fr;gap:16px}
+  .b-usps dt{font-size:12px;letter-spacing:0}
+  .b-usps dd.b-call{font-size:17px;gap:0 14px;padding-top:3px}
+}
+/* Touch sizes: phone numbers and small links get a finger-sized target.
+   The top bar and stats card use an overlay, so their height does not change. */
+@media (max-width:1140px){
+  .b-top-links a,.b-usps dd a{position:relative}
+  .b-top-links a::after,.b-usps dd a::after{content:"";position:absolute;inset:-9px -6px}
+  .b-final-tel a,.b-ft-base a[href="/privacy-policy"]{display:inline-flex;align-items:center;min-height:40px}
+  .b-ft ul a{min-height:40px}
+}
+@media (max-width:700px){
+  .b-usps dd a{display:inline-flex;align-items:center;min-height:40px}
+  .b-usps dd a::after{content:none}
+}
+/* small phones */
+@media (max-width:360px){
+  .b-wrap,.b-usps{padding-left:18px;padding-right:18px}
+  .breast .b-btn{padding-left:20px;padding-right:20px}
+  .b-role{font-size:14px;gap:12px}
+  .b-role strong{font-size:21px}
+  .b-mbar{gap:6px;padding-left:8px;padding-right:8px}
+  .b-mbar a{font-size:13px;gap:5px}
+}
+/* phones held sideways: photo beside the text, not a full screen above it */
+@media (min-width:560px) and (max-width:900px) and (max-height:500px){
+  .b-hero-media{position:absolute;inset:0 0 0 auto;width:41%;height:100%;border-radius:0 0 0 40px}
+  .b-hero-media::after{display:none}
+  .b-hero-img{object-position:56% 0}
+  .b-mbar{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .b-mbar a{min-height:42px}
+  .b-hero-inner{padding-top:18px;padding-bottom:74px}
+  .b-hero-copy{max-width:55%;gap:12px}
+  .b-h1{font-size:clamp(24px,4vw,34px)}
+  .b-hero-lead{font-size:16px;line-height:1.45}
+  .b-trust{gap:12px;margin-top:0}
+  .b-trust li{font-size:12.5px;gap:8px}
+}
+@media (min-width:901px) and (max-width:1140px) and (min-height:721px){.breast{--b-chrome:58px}}
+@media (min-width:901px) and (max-width:1140px) and (max-height:720px){.breast{--b-chrome:40px}}
+/* upright tablets: a full-height banner would be mostly empty */
+@media (min-width:901px) and (max-aspect-ratio:1/1){.b-hero{min-height:860px}}
+/* upright tablets: the portrait covers the dot grid, leaving stray dots */
+@media (min-width:901px) and (max-width:1200px) and (max-aspect-ratio:1/1){
+  .b-hero-media::after{display:none}
+}
+/* large monitors: bigger treatment cards, so the pinned row fills the screen */
+@media (min-width:1600px) and (min-height:1000px) and (min-aspect-ratio:1/1) and (prefers-reduced-motion:no-preference){
+  .b-row-item{flex-basis:440px}
+  .b-pin .b-card6 img{height:clamp(260px,28vh,360px)}
 }
 @media (prefers-reduced-motion:reduce){.breast *{transition:none!important}}

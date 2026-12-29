@@ -107,16 +107,6 @@ export const TREATMENTS = [
     img: "/breast/imaging.webp",
   },
   {
-    title: "Breast Biopsy",
-    desc: "Further investigation of suspicious breast changes, where indicated.",
-    img: "/breast/biopsy.webp",
-  },
-  {
-    title: "Non-Surgical Management",
-    desc: "Monitoring, medication and supportive care for suitable conditions.",
-    img: "/breast/non-surgical.webp",
-  },
-  {
     title: "Breast Lump Removal",
     desc: "Surgical removal when clinically recommended.",
     img: "/breast/removal.webp",

@@ -2,23 +2,23 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { ClipboardList, Microscope, Pause, Pill, Play, ScanLine, Scissors, Stethoscope } from "lucide-react"
+import { ClipboardList, Pause, Play, ScanLine, Scissors, Stethoscope } from "lucide-react"
 import { APPROACH, TREATMENTS } from "./content"
 
-const ICONS = [Stethoscope, ScanLine, Microscope, Pill, Scissors, ClipboardList]
+const ICONS = [Stethoscope, ScanLine, Scissors, ClipboardList]
 
 /** When the section pins. Keep in step with the same query in breast.css. */
-const PIN_QUERY = "(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)"
+const PIN_QUERY = "(min-width: 901px) and (min-height: 600px) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)"
 const AUTO_MS = 3500
 
 /**
- * Section 4: the six diagnostic and treatment cards, in one row.
+ * Section 4: the diagnostic and treatment cards, in one row.
  *
  * Desktop: the section is made taller than the screen by exactly the row's
  * overflow and its content is sticky, so scrolling down holds it in place and
  * moves the row sideways, then releases the page after the last card.
  *
- * Phones, tablets and very short windows: a swipeable carousel, one card at a
+ * Phones, upright tablets and very short windows: a swipeable carousel, one card at a
  * time, that advances by itself while it is on screen.
  */
 export default function BreastTreatments() {
