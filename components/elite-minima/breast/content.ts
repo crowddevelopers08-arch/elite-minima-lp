@@ -66,22 +66,22 @@ export const CONDITIONS = [
     title: "Breast Cancer Care",
     // The deck's sentence is cut off after "treatment planning for".
     desc: "Specialist evaluation, diagnostic guidance and individualised treatment planning.",
-    img: "/breast/cancer-care.webp",
+    img: "/breast/breast-cancer-care.webp",
   },
   {
     title: "Breast Lump Treatment",
     desc: "Evaluation of breast lumps, with monitoring or surgical removal considered according to the diagnosis and clinical findings.",
-    img: "/breast/lump.webp",
+    img: "/breast/breast-lump-treatment.webp",
   },
   {
     title: "Breast Pain",
     desc: "Detailed assessment of persistent breast pain, tenderness and fibrocystic breast changes to identify suitable management options.",
-    img: "/breast/pain.webp",
+    img: "/breast/breast-pain.webp",
   },
   {
     title: "Nipple Discharge Treatment",
     desc: "Clinical evaluation and appropriate investigations to understand the underlying cause of abnormal nipple discharge.",
-    img: "/breast/discharge.webp",
+    img: "/breast/nipple-discharge-treatment.webp",
   },
 ] as const
 
