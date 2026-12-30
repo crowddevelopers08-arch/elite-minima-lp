@@ -10,6 +10,7 @@ import CircLocation from "./CircLocation"
 import CircFaq from "./CircFaq"
 import CircFooter from "./CircFooter"
 import CircStickyCta from "./CircStickyCta"
+import CircVideos from "./CircVideos"
 import CircHeros from "./CircHero"
 
 /**
@@ -72,11 +73,13 @@ export default function CircPage() {
 
       <main>
         <CircHeros />
+        <CircVideos />
         <CircReviews />
         <CircTreatment />
         <CircProcedure />
         <CircDoctor />
         <CircClinic />
+
         <CircLocation />
         <CircFaq />
       </main>

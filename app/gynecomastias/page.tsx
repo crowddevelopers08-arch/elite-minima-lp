@@ -1,44 +1,47 @@
-import type { Metadata } from "next"
+import type { Metadata } from "next";
 
-import SmoothScroll from "@/components/elite-minima/SmoothScroll"
+import SmoothScroll from "@/components/elite-minima/SmoothScroll";
 // import GynHeader from "@/components/elite-minima/gynecomastia/GynHeader"
 // import GynBanner from "@/components/elite-minima/gynecomastia/GynBanner"
 // import GynBooking from "@/components/elite-minima/gynecomastia/GynBooking"
 // import GynReviews from "@/components/elite-minima/gynecomastia/GynReviews"
 // import GynJourney from "@/components/elite-minima/gynecomastia/GynJourney"
 // import GynOptions from "@/components/elite-minima/gynecomastia/GynOptions"
-import GynOutcomes from "@/components/elite-minima/gynecomastia/GynOutcomes"
+import GynOutcomes from "@/components/elite-minima/gynecomastia/GynOutcomes";
 // import GynSurgeon from "@/components/elite-minima/gynecomastia/GynSurgeon"
-import GynClinic from "@/components/elite-minima/gynecomastia/GynClinic"
+import GynClinic from "@/components/elite-minima/gynecomastia/GynClinic";
 // import GynLocation from "@/components/elite-minima/gynecomastia/GynLocation"
 // import GynFinalCta from "@/components/elite-minima/gynecomastia/GynFinalCta"
 // import GynFooter from "@/components/elite-minima/gynecomastia/GynFooter"
-import GynStickyCta from "@/components/elite-minima/gynecomastia/GynStickyCta"
-import GynecomastiaBanner from "@/components/gynecomastia/GynHero"
-import GynReviews from "@/components/gynecomastia/GynReviews"
-import GynJourney from "@/components/gynecomastia/GynJourney"
-import GynOptions from "@/components/gynecomastia/GynOptions"
-import ComparisonBanner from "@/components/gynecomastia/GynBanner"
-import GynSurgeon from "@/components/gynecomastia/GynSurgeon"
-import GynLocation from "@/components/gynecomastia/GynLocation"
-import GynFinalCta from "@/components/gynecomastia/GynFinalCta"
-import GynHeader from "@/components/gynecomastia/GynHeader"
-import GynFooter from "@/components/gynecomastia/GynFooter"
-import GynFaq from "@/components/gynecomastia/GynFaq"
+import GynStickyCta from "@/components/elite-minima/gynecomastia/GynStickyCta";
+import GynecomastiaBanner from "@/components/gynecomastia/GynHero";
+import GynReviews from "@/components/gynecomastia/GynReviews";
+import GynJourney from "@/components/gynecomastia/GynJourney";
+import GynOptions from "@/components/gynecomastia/GynOptions";
+import ComparisonBanner from "@/components/gynecomastia/GynBanner";
+import GynSurgeon from "@/components/gynecomastia/GynSurgeon";
+import GynLocation from "@/components/gynecomastia/GynLocation";
+import GynFinalCta from "@/components/gynecomastia/GynFinalCta";
+import GynHeader from "@/components/gynecomastia/GynHeader";
+import GynFooter from "@/components/gynecomastia/GynFooter";
+import GynFaq from "@/components/gynecomastia/GynFaq";
+import GynVideos from "@/components/gynecomastia/GynVideos";
 // import GynHero from "@/components/elite-minima/gynecomastia/GynHero"
 
 export const metadata: Metadata = {
-  title: "Gynecomastia Surgery in Chennai | Male Breast Reduction — Elite-Minima, Anna Nagar",
+  title:
+    "Gynecomastia Surgery in Chennai | Male Breast Reduction — Elite-Minima, Anna Nagar",
   description:
     "Gynecomastia treatment in Anna Nagar, Chennai. Specialist evaluation with Dr. Madan K — liposuction, gland excision and chest contouring for a flatter, more masculine chest. Book a private consultation.",
   openGraph: {
-    title: "Gynecomastia Surgery in Chennai | Male Breast Reduction — Elite-Minima",
+    title:
+      "Gynecomastia Surgery in Chennai | Male Breast Reduction — Elite-Minima",
     description:
       "Specialist-led male breast reduction at Elite-Minima, Anna Nagar: liposuction, gland excision and advanced chest contouring, planned after clinical evaluation.",
     type: "website",
     locale: "en_IN",
   },
-}
+};
 
 /**
  * The gynecomastia landing page.
@@ -63,7 +66,7 @@ export default function GynecomastiaPage() {
       <main>
         {/* 1 · Hook + the booking form, side by side in one panel */}
         <GynecomastiaBanner />
-
+        <GynVideos />
         {/* 2 · Social proof */}
         {/* <GynReviews /> */}
         {/* 3 · What happens, in order */}
@@ -76,9 +79,11 @@ export default function GynecomastiaPage() {
         <ComparisonBanner />
         {/* 4 · Authority */}
         <GynSurgeon />
-        {/* 5 · The clinic and who it serves */}
+        {/* 5 · Doctor explains — video section */}
+
+        {/* 6 · The clinic and who it serves */}
         {/* <GynClinic /> */}
-        {/* 6 · Getting there */}
+        {/* 7 · Getting there */}
         <GynLocation />
         <GynFaq />
         {/* 7 · Close */}
@@ -87,5 +92,5 @@ export default function GynecomastiaPage() {
       <GynFooter />
       <GynStickyCta />
     </div>
-  )
+  );
 }

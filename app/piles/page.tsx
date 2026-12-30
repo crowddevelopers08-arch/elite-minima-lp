@@ -14,6 +14,7 @@ import Faq from "@/components/elite-minima/Faq"
 import MapSection from "@/components/elite-minima/MapSection"
 import Footer from "@/components/elite-minima/Footer"
 import StickyCta from "@/components/elite-minima/StickyCta"
+import PilesVideos from "@/components/elite-minima/PilesVideos"
 
 const TITLE = "Elite Minima — Advanced Piles Treatment | Laser & Minimally Invasive Care"
 const DESCRIPTION =
@@ -58,6 +59,8 @@ export default function PilesPage() {
       <main>
         {/* 2 · Hook + primary CTA */}
         <Hero />
+        <PilesVideos />
+
         {/* 2 · Social proof */}
         <Reviews />
         {/* 3 · How it works */}
@@ -66,7 +69,8 @@ export default function PilesPage() {
         <TreatmentOptions />
         {/* 4 · Authority — meet the specialist */}
         <Doctor />
-        {/* 5 · Clinic */}
+        {/* 5 · Doctor explains — video section */}
+        {/* 6 · Clinic */}
         <Clinic />
         {/* Objection handling */}
         <Faq />

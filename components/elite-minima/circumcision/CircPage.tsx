@@ -8,6 +8,7 @@ import CircClinic from "./CircClinic"
 import CircLocation from "./CircLocation"
 import CircFooter from "./CircFooter"
 import CircStickyCta from "./CircStickyCta"
+import CircVideos from "../circumcisions/CircVideos"
 
 /**
  * The circumcision landing page.
@@ -64,8 +65,9 @@ export default function CircPage() {
       <main>
         <CircHero />
         <CircReviews />
-        <CircTreatment />
         <CircDoctor />
+        <CircTreatment />
+        <CircVideos />
         <CircClinic />
         <CircLocation />
       </main>

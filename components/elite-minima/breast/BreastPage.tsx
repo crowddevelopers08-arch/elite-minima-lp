@@ -8,6 +8,7 @@ import BreastTreatments from "./BreastTreatments"
 import BreastJourney from "./BreastJourney"
 import BreastWhy from "./BreastWhy"
 import BreastTestimonials from "./BreastTestimonials"
+import BreastVideos from "./BreastVideos"
 import BreastFaq from "./BreastFaq"
 import BreastFinalCta from "./BreastFinalCta"
 import BreastFooter from "./BreastFooter"
@@ -29,6 +30,7 @@ export default function BreastPage() {
         <BreastForm />
         <BreastConditions />
         <BreastTreatments />
+        <BreastVideos />
         <BreastJourney />
         <BreastWhy />
         <BreastTestimonials />

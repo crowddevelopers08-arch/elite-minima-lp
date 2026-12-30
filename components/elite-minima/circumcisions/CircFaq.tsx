@@ -25,7 +25,7 @@ export default function CircFaq() {
     <section id="faq" className={`bg-[var(--c-bone)] text-[var(--c-ink)] ${SECTION_Y}`}>
       <div className={`${SHELL} flex flex-col gap-10 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16`}>
         <Reveal className="lg:sticky lg:top-28">
-          <Eyebrow n="07" tone="ink">
+          <Eyebrow n="08" tone="ink">
             FAQ
           </Eyebrow>
           <h2 className="mt-5">{FAQ_TITLE}</h2>

@@ -981,6 +981,16 @@
   }
 }
 
+/* Generic scrollbar-hide — for any swipeable horizontal track. */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 /* hand-swiped card row. Phone-only, matching the `sm:` breakpoint where the
    utilities on the row turn it back into a grid — above that there is nothing
    to scroll and these rules would only fight the grid.
